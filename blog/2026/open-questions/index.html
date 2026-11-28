@@ -16,7 +16,8 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead"><a class="wordmark" href="/" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.6 11.1 4.5a1.4 1.4 0 0 1 1.8 0L20 10.6V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7.4Z"/><path d="M9.5 20v-5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v5"/></svg></a>
-    <nav aria-label="Main navigation"><a href="/">About</a><a href="/blog/" data-no-view-transition>Blog</a><a href="/publications/">Publications</a><a href="/misc/">Misc</a><a href="/assets/pdf/Ashley_Chen_cv.pdf">CV</a>
+    <nav id="site-menu" aria-label="Main navigation"><a href="/">About</a><a href="/blog/" data-no-view-transition>Blog</a><a href="/publications/">Publications</a><a href="/misc/">Misc</a><a href="/assets/pdf/Ashley_Chen_cv.pdf">CV</a></nav>
+    <div class="masthead-actions">
       <button class="search-trigger" id="search-toggle" type="button" aria-label="Search (Ctrl+K or Command+K)" aria-keyshortcuts="Control+k Meta+k" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.2 4.2"></path></svg>
         <span>Search</span><kbd>Ctrl/⌘ K</kbd>
@@ -26,8 +27,10 @@
   <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
 </button>
 
-    </nav>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span></button>
+    </div>
   </header>
+  <script src="/assets/js/menu.js"></script>
   <main id="main">
 <article class="reading"><header class="page-head post-header">
   <div class="post-hero" id="post-hero" data-category="research">
