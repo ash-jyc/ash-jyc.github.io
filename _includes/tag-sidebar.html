@@ -1,0 +1,6 @@
+<aside class="tag-sidebar" aria-labelledby="tag-sidebar-heading">
+  <h2 id="tag-sidebar-heading" class="kicker">Tags</h2>
+  <ul>{% assign topics = site.tags | sort %}{% for topic in topics %}
+    <li><a href="{{ topic[0] | slugify | prepend: '/blog/tag/' | append: '/' | relative_url }}">{{ topic[0] }}</a></li>
+  {% endfor %}</ul>
+</aside>

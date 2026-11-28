@@ -1,0 +1,8 @@
+<ul class="entries post-entries">{% for post in include.posts %}
+  {% assign category = post.categories.first | default: post.tags.first | default: 'default' | slugify %}
+  <li><article class="post-card" data-category="{{ category | escape }}">
+    <a class="post-card-cover" href="{{ post.url | relative_url }}">{% include post-image.html post=post %}
+      <header class="post-card-copy"><time class="vt-text" style="view-transition-name: post-date-{{ post.slug | slugify }}" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time><h2 class="entry-title vt-text" style="view-transition-name: post-title-{{ post.slug | slugify }}">{{ post.title | escape }}</h2>{% if post.description %}<p class="post-card-desc vt-text" style="view-transition-name: post-desc-{{ post.slug | slugify }}">{{ post.description | escape }}</p>{% endif %}</header>
+    </a>
+  </article></li>
+{% endfor %}</ul>

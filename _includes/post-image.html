@@ -1,0 +1,6 @@
+{% assign image = include.post.image %}
+{% assign category = include.post.categories.first | default: include.post.tags.first | default: 'default' | slugify %}
+{% assign transition_name = include.post.slug | slugify | prepend: 'post-art-' %}
+<div class="post-art{% if include.cover %} post-art--cover{% endif %}{% if image %} post-art--image{% endif %}" data-category="{{ category | escape }}" style="view-transition-name: {{ transition_name }}" aria-hidden="true">
+  {% if image %}<img src="{{ image | relative_url | escape }}" width="1200" height="480" alt="" decoding="async" loading="{% if include.cover %}eager{% else %}lazy{% endif %}">{% endif %}
+</div>

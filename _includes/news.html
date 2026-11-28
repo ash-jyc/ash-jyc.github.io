@@ -1,0 +1,4 @@
+{% assign updates = site.news | sort: 'date' | reverse %}
+<ul class="entries news-entries">{% for update in updates %}
+  <li><article class="news-card"><time class="meta" datetime="{{ update.date | date_to_xmlschema }}">{{ update.date | date: '%b %-d, %Y' }}</time><div>{{ update.content | replace: ':purple_heart:', '💜' | markdownify }}</div></article></li>
+{% endfor %}</ul>

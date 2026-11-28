@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-layout="{{ page.layout | default: 'default' | escape }}" data-blog-path="{{ '/blog/' | relative_url }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
+  <title>{% unless page.url == '/' %}{{ page.title | default: 'Blog' | escape }} · {% endunless %}{{ site.title }}</title>
+  {% if page.description %}<meta name="description" content="{{ page.description | escape }}">{% endif %}
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="icon" href="{{ '/assets/img/favicon.ico' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  {% if page.layout == 'post' %}<link rel="expect" href="#post-hero" blocking="render">{% endif %}
+  {% feed_meta %}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead"><a class="wordmark" href="{{ '/' | relative_url }}" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.6 11.1 4.5a1.4 1.4 0 0 1 1.8 0L20 10.6V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7.4Z"/><path d="M9.5 20v-5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v5"/></svg></a>
+    <nav aria-label="Main navigation">{% for item in site.data.navigation %}<a href="{{ item.path | relative_url }}"{% if page.url == item.path %} aria-current="page"{% endif %}{% if item.label == 'Blog' %} data-no-view-transition{% endif %}>{{ item.label }}</a>{% endfor %}
+      <button class="search-trigger" id="search-toggle" type="button" aria-label="Search (Ctrl+K or Command+K)" aria-keyshortcuts="Control+k Meta+k" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.2 4.2"></path></svg>
+        <span>Search</span><kbd>Ctrl/⌘ K</kbd>
+      </button>
+      {% include theme-button.html %}
+    </nav>
+  </header>
+  <main id="main">{{ content }}</main>
+  <footer><span>{{ site.title }}</span><a href="{{ '/feed.xml' | relative_url }}">RSS feed</a></footer>
+  <dialog class="search-dialog" id="site-search" aria-labelledby="site-search-title" aria-describedby="site-search-status" data-index-url="{{ '/search.json' | relative_url }}" closedby="any">
+    <div class="search-panel">
+      <header class="search-header">
+        <h1 id="site-search-title">Search</h1>
+        <form method="dialog"><button class="search-close" type="submit" aria-label="Close search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </button></form>
+      </header>
+      <search>
+        <label class="search-label" for="site-search-input">Find posts and pages</label>
+        <input id="site-search-input" type="search" name="q" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" autofocus>
+        <p class="search-status" id="site-search-status" role="status" aria-live="polite">Search recent posts or try a title, tag, or topic.</p>
+        <ul class="search-results" id="site-search-results"></ul>
+      </search>
+    </div>
+  </dialog>
+  <script src="{{ '/assets/js/search.js' | relative_url }}" defer></script>
+</body>
+</html>

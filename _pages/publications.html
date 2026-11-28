@@ -1,0 +1,13 @@
+---
+layout: page
+title: Publications
+permalink: /publications/
+---
+<search class="pub-search" id="pub-search" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.2 4.2"></path></svg>
+  <label class="pub-search-label" for="pub-search-input">Filter publications</label>
+  <input id="pub-search-input" type="search" placeholder="Search title, author, venue, year" autocomplete="off" spellcheck="false">
+</search>
+<p class="pub-empty meta" id="pub-empty" role="status" hidden>No publications match.</p>
+{% bibliography %}
+<script src="{{ '/assets/js/pub-filter.js' | relative_url }}" defer></script>

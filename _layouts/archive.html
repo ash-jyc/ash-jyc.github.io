@@ -1,0 +1,9 @@
+---
+layout: default
+---
+<header class="page-head"><h1>{% if page.type == 'year' %}{{ page.date | date: '%Y' }}{% else %}{{ page.title | capitalize | escape }}{% endif %}</h1></header>
+{% assign ordered = page.documents | sort: 'date' | reverse %}
+<div class="blog-index">
+  {% include tag-sidebar.html %}
+  <div class="blog-list">{% include posts.html posts=ordered %}</div>
+</div>

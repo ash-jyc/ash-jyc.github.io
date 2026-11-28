@@ -1,0 +1,19 @@
+---
+layout: default
+---
+{% assign category = page.categories.first | default: page.tags.first | default: 'default' | slugify %}
+<article class="reading"><header class="page-head post-header">
+  <div class="post-hero" id="post-hero" data-category="{{ category | escape }}">
+    {% include post-image.html post=page cover=true %}
+    <div class="post-hero-copy">
+      <div class="post-meta"><a class="post-meta-chip" href="{{ page.date | date: '%Y' | prepend: '/blog/' | append: '/' | relative_url }}"><time class="vt-text" style="view-transition-name: post-date-{{ page.slug | slugify }}" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time></a>
+      </div>
+      <h1 class="vt-text" style="view-transition-name: post-title-{{ page.slug | slugify }}">{{ page.title | escape }}</h1>
+      {% if page.description %}<p class="post-card-desc vt-text" style="view-transition-name: post-desc-{{ page.slug | slugify }}">{{ page.description | escape }}</p>{% endif %}
+    </div>
+  </div>
+</header>
+  <div class="prose" id="markdown-content">{{ content }}</div>
+  {% if page.tags.size > 0 %}<ul class="post-tags" aria-label="Tags">{% for tag in page.tags %}<li><a href="{{ tag | slugify | prepend: '/blog/tag/' | append: '/' | relative_url }}">{{ tag | escape }}</a></li>{% endfor %}</ul>{% endif %}
+  <p class="back"><a href="{{ '/blog/' | relative_url }}">← All posts</a></p>
+</article>

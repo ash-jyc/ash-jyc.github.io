@@ -1,0 +1,17 @@
+.reading, .page-head { max-width: 46rem; }
+.reading { margin-inline: auto; }
+.page-head { margin-bottom: 2.25rem; }
+.reading h1 { font-size: clamp(2.25rem, 6vw, 3.7rem); }
+.prose { overflow-wrap: break-word; }
+.prose p { margin-block: 0 1.1em; }
+.prose h2, .prose h3 { margin-top: 1.6em; }
+.prose img { max-width: 100%; }
+.prose pre, .prose:has(table) { overflow-x: auto; }
+.prose blockquote { margin: 1.5rem 0; padding: 1.1rem 1.4rem; border-left: 3px solid var(--guava); background: var(--inset); }
+.prose blockquote p:last-child { margin: 0; }
+.back { margin-top: 3rem; }
+.prose .code .kw { color: var(--syntax-warm, #a626a4); }
+.prose .code .err { color: var(--syntax-warm, #e45649); }
+.prose .code .fn { color: var(--syntax-cool, #4078f2); }
+.prose .code .str { color: var(--syntax-cool, #50a14f); }
+.prose .code .num { color: var(--syntax-number, #986801); }

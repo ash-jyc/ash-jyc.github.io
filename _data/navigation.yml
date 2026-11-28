@@ -1,0 +1,8 @@
+- label: About
+  path: /
+- label: Blog
+  path: /blog/
+- label: Publications
+  path: /publications/
+- label: CV
+  path: /assets/pdf/Ashley_Chen_cv.pdf
