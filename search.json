@@ -1,0 +1,89 @@
+[
+
+  {
+    "title": "About",
+    "url": "/",
+    "description": "",
+    "date": "",
+    "tags": ["Navigation"],
+    "kind": "page"
+  },
+
+  {
+    "title": "Blog",
+    "url": "/blog/",
+    "description": "",
+    "date": "",
+    "tags": ["Navigation"],
+    "kind": "page"
+  },
+
+  {
+    "title": "Publications",
+    "url": "/publications/",
+    "description": "",
+    "date": "",
+    "tags": ["Navigation"],
+    "kind": "page"
+  },
+
+  {
+    "title": "Misc",
+    "url": "/misc/",
+    "description": "",
+    "date": "",
+    "tags": ["Navigation"],
+    "kind": "page"
+  },
+
+  {
+    "title": "CV",
+    "url": "/assets/pdf/Ashley_Chen_cv.pdf",
+    "description": "",
+    "date": "",
+    "tags": ["Navigation"],
+    "kind": "page"
+  },
+
+
+  
+  {
+    "title": "Coffee in my version of Paradise",
+    "url": "/blog/2026/caffe-paradiso/",
+    "description": "Purposefully left my laptop in lab and drank coffee for four hours.",
+    "date": "Nov 14, 2026",
+    "tags": ["life"],
+    "kind": "post"
+  },
+
+  
+  {
+    "title": "The first 5 days of Ph.D.",
+    "url": "/blog/2026/first-5-days/",
+    "description": "Saturdays sure are amazing",
+    "date": "Aug 29, 2026",
+    "tags": ["research"],
+    "kind": "post"
+  },
+
+  
+  {
+    "title": "The last 5 seconds of summer before 5 years of Ph.D.",
+    "url": "/blog/2026/last-5-seconds-of-summer/",
+    "description": "A reference to a hit song",
+    "date": "Aug 16, 2026",
+    "tags": ["life"],
+    "kind": "post"
+  },
+
+  
+  {
+    "title": "Things I've Thought About",
+    "url": "/blog/2026/open-questions/",
+    "description": "Questions I've pondered without answers.",
+    "date": "Jun 30, 2026",
+    "tags": ["research"],
+    "kind": "post"
+  }
+
+]
