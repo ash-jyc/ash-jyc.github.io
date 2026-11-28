@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-layout="{{ page.layout | default: 'default' | escape }}" data-blog-path="{{ '/blog/' | relative_url }}">
+<html lang="en" data-layout="{{ page.layout | default: 'default' | escape }}" data-blog-path="{{ '/blog/' | relative_url }}" data-home-path="{{ '/' | relative_url }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,7 +28,17 @@
   </header>
   <script src="{{ '/assets/js/menu.js' | relative_url }}"></script>
   <main id="main">{{ content }}</main>
-  <footer><span>{{ site.title }}</span><a href="{{ '/feed.xml' | relative_url }}">RSS feed</a></footer>
+  <footer>
+    <div class="footer-columns">
+      <div><p class="footer-heading">Explore</p>
+        <ul>{% for item in site.data.navigation %}<li><a href="{{ item.path | relative_url }}">{{ item.label }}</a></li>{% endfor %}</ul>
+      </div>
+      <div><p class="footer-heading">Connect</p>
+        <ul>{% for item in site.data.contact %}<li><a {% if item.encoded %}href="#" data-email="{{ item.encoded }}"{% else %}href="{{ item.url }}"{% endif %}>{{ item.label }}</a></li>{% endfor %}<li><a href="{{ '/feed.xml' | relative_url }}">RSS feed</a></li></ul>
+      </div>
+    </div>
+    <p class="footer-base">&copy; {{ site.time | date: '%Y' }} {{ site.title }}</p>
+  </footer>
   <dialog class="search-dialog" id="site-search" aria-labelledby="site-search-title" aria-describedby="site-search-status" data-index-url="{{ '/search.json' | relative_url }}" closedby="any">
     <div class="search-panel">
       <header class="search-header">
@@ -45,6 +55,7 @@
       </search>
     </div>
   </dialog>
+  <script src="{{ '/assets/js/email.js' | relative_url }}" defer></script>
   <script src="{{ '/assets/js/search.js' | relative_url }}" defer></script>
 </body>
 </html>

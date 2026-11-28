@@ -3,30 +3,56 @@
   const root = document.documentElement;
   let suppressedArtNames = [];
 
-  // Animate only a card opening into its post; every other navigation is instant.
+  // Animate only a card opening into its post, and a post returning to its card list.
+  // Search results, the nav and every other navigation are instant.
+  const returnKey = 'portfolio-return-transition';
+  let cardClicked = false;
+  let backClicked = false;
   function pathOf(url) { try { return new URL(url, window.location.href).pathname; } catch { return ''; } }
   function isPost(path) {
     const blog = root.dataset.blogPath && pathOf(root.dataset.blogPath);
     return !!blog && path.startsWith(blog) && /^\d{4}\/[^/]+\/?$/.test(path.slice(blog.length));
   }
+  function isCardList(path) {
+    const blog = root.dataset.blogPath && pathOf(root.dataset.blogPath);
+    const home = pathOf(root.dataset.homePath || '/');
+    return path === blog || path === home;
+  }
+
+  document.addEventListener('click', (event) => {
+    cardClicked = backClicked = false;
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target instanceof Element ? event.target.closest('a') : null;
+    cardClicked = !!link?.matches('.post-card-cover');
+    backClicked = !!link?.closest('.back');
+  }, true);
+
   window.addEventListener('pageswap', (event) => {
     const transition = event.viewTransition;
     const target = event.activation?.entry?.url;
-    if (!transition || !target) return;
-    if (root.dataset.layout === 'post' || !isPost(pathOf(target))) transition.skipTransition?.();
+    const targetPath = pathOf(target || '');
+    let allow = false;
+    if (transition && target) {
+      if (root.dataset.layout === 'post') {
+        allow = isCardList(targetPath) && (backClicked || event.activation.navigationType === 'traverse');
+      } else {
+        allow = isPost(targetPath) && cardClicked;
+      }
+    }
+    cardClicked = backClicked = false;
+    try { allow && root.dataset.layout === 'post' ? sessionStorage.setItem(returnKey, '1') : sessionStorage.removeItem(returnKey); } catch {}
+    if (transition && !allow) transition.skipTransition?.();
   });
 
   window.addEventListener('pagereveal', (event) => {
     const transition = event.viewTransition;
     if (!transition) return;
+    if (root.dataset.layout === 'post') { transition.types?.add?.('post'); return; }
 
-    const blogPath = root.dataset.blogPath;
-    if (blogPath && new URL(blogPath, window.location.href).pathname === window.location.pathname) {
-      transition.skipTransition?.();
-      return;
-    }
-
-    if (root.dataset.layout === 'post') transition.types?.add?.('post');
+    let returning = false;
+    try { returning = sessionStorage.getItem(returnKey) === '1'; sessionStorage.removeItem(returnKey); } catch {}
+    if (returning) transition.types?.add?.('post');
+    else transition.skipTransition?.();
   });
 
   document.addEventListener('click', (event) => {

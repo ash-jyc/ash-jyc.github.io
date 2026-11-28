@@ -1,5 +1,7 @@
+# The email is base64-encoded and turned into a mailto link by assets/js/email.js,
+# so the plain address never appears in the page HTML.
 - label: Email
-  url: mailto:ajchen8@illinois.edu
+  encoded: YWpjaGVuOEBpbGxpbm9pcy5lZHU=
 - label: GitHub
   url: https://github.com/ash-jyc
 - label: LinkedIn
