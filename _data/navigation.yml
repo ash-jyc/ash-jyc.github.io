@@ -4,5 +4,7 @@
   path: /blog/
 - label: Publications
   path: /publications/
+- label: Misc
+  path: /misc/
 - label: CV
   path: /assets/pdf/Ashley_Chen_cv.pdf
