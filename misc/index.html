@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-layout="page" data-blog-path="/blog/">
+<html lang="en" data-layout="page" data-blog-path="/blog/" data-home-path="/">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -53,7 +53,17 @@
 
 
 </main>
-  <footer><span>Ashley Chen</span><a href="/feed.xml">RSS feed</a></footer>
+  <footer>
+    <div class="footer-columns">
+      <div><p class="footer-heading">Explore</p>
+        <ul><li><a href="/">About</a></li><li><a href="/blog/">Blog</a></li><li><a href="/publications/">Publications</a></li><li><a href="/misc/">Misc</a></li><li><a href="/assets/pdf/Ashley_Chen_cv.pdf">CV</a></li></ul>
+      </div>
+      <div><p class="footer-heading">Connect</p>
+        <ul><li><a href="#" data-email="YWpjaGVuOEBpbGxpbm9pcy5lZHU=">Email</a></li><li><a href="https://github.com/ash-jyc">GitHub</a></li><li><a href="https://www.linkedin.com/in/ashleyjychen/">LinkedIn</a></li><li><a href="/feed.xml">RSS feed</a></li></ul>
+      </div>
+    </div>
+    <p class="footer-base">&copy; 2026 Ashley Chen</p>
+  </footer>
   <dialog class="search-dialog" id="site-search" aria-labelledby="site-search-title" aria-describedby="site-search-status" data-index-url="/search.json" closedby="any">
     <div class="search-panel">
       <header class="search-header">
@@ -70,6 +80,7 @@
       </search>
     </div>
   </dialog>
+  <script src="/assets/js/email.js" defer></script>
   <script src="/assets/js/search.js" defer></script>
 </body>
 </html>

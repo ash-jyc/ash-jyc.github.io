@@ -1289,8 +1289,10 @@ summary {
   background: var(--inset);
 }
 
-.post-tags + .back {
-  margin-top: 1.5rem;
+.reading > .back {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
 }
 
 .back a {
@@ -1468,11 +1470,47 @@ summary {
 }
 
 footer {
-  padding-block: 1.75rem;
+  display: block;
+  padding-block: 2.5rem 2rem;
   border-top: 1px solid var(--line);
 }
 
 footer a {
+  color: var(--muted);
+}
+
+footer a:hover {
+  color: var(--ink);
+}
+
+.footer-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, max-content));
+  gap: 2rem 5rem;
+}
+
+.footer-heading {
+  margin: 0 0 0.6rem;
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+footer li + li {
+  margin-top: 0.4rem;
+}
+
+.footer-base {
+  margin: 2.25rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.8125rem;
   color: var(--muted);
 }
 

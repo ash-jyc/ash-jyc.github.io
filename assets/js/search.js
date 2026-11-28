@@ -32,7 +32,9 @@
       meta.className = 'search-result-meta';
       meta.textContent = entry.kind === 'page'
         ? 'Page'
-        : [entry.date, ...entry.tags].filter(Boolean).join(' · ');
+        : entry.kind === 'paper'
+          ? ['Paper', ...entry.tags, entry.date].filter(Boolean).join(' · ')
+          : [entry.date, ...entry.tags].filter(Boolean).join(' · ');
       link.append(meta);
 
       if (entry.description) {
@@ -84,7 +86,38 @@
         searchText: [entry.title, entry.description, ...entry.tags].join(' ').toLocaleLowerCase(),
       };
     });
+    await addPapers();
     return entries;
+  }
+
+  // Publications live in one place (the bibliography), so read them from the rendered page.
+  async function addPapers() {
+    const page = entries.find((entry) => entry.kind === 'page' && entry.title === 'Publications');
+    if (!page) return;
+    try {
+      const response = await fetch(page.url);
+      if (!response.ok) return;
+      const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+      for (const paper of doc.querySelectorAll('.paper[id]')) {
+        const title = paper.querySelector('h3')?.textContent.trim();
+        if (!title) continue;
+        const authors = paper.querySelector('.authors')?.textContent.trim() || '';
+        const venue = paper.querySelector('.paper-tag')?.textContent.trim();
+        const year = paper.querySelector('.paper-meta .meta')?.textContent.trim() || '';
+        const abstract = paper.querySelector('details p')?.textContent.trim() || '';
+        entries.push({
+          title,
+          url: `${page.url.split('#')[0]}#${paper.id}`,
+          description: authors,
+          date: year,
+          tags: venue ? [venue] : [],
+          kind: 'paper',
+          searchText: [title, authors, venue, year, abstract].join(' ').toLocaleLowerCase(),
+        });
+      }
+    } catch {
+      // Search still works for posts and pages if the publications page cannot be read.
+    }
   }
 
   async function openSearch() {
@@ -103,6 +136,11 @@
     }
   }
 
+  const mac = /Mac|iPhone|iPad|iPod/i.test(navigator.userAgentData?.platform || navigator.platform || '');
+  const hint = trigger.querySelector('kbd');
+  if (hint) hint.textContent = mac ? '\u2318 K' : 'Ctrl K';
+  trigger.setAttribute('aria-label', `Search (${mac ? 'Command' : 'Ctrl'}+K)`);
+  trigger.setAttribute('aria-keyshortcuts', mac ? 'Meta+k' : 'Control+k');
   trigger.hidden = false;
   trigger.addEventListener('click', () => void openSearch());
   input.addEventListener('input', () => {
