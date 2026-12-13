@@ -15,6 +15,12 @@ layout: default
     </div>
   </div>
 </header>
+  {% if page.audio %}<figure class="listen" data-sync="{{ page.audio | replace: '.m4a', '.json' | relative_url }}">
+    <figcaption>Listen to this post</figcaption>
+    <audio controls preload="metadata" src="{{ page.audio | relative_url }}"></audio>
+  </figure>{% endif %}
   <div class="prose" id="markdown-content">{{ content }}</div>
+  {% if page.audio %}<script src="{{ '/assets/js/player.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/transcript.js' | relative_url }}" defer></script>{% endif %}
   {% if page.tags.size > 0 %}<ul class="post-tags" aria-label="Tags">{% for tag in page.tags %}<li><a href="{{ tag | slugify | prepend: '/blog/tag/' | append: '/' | relative_url }}">{{ tag | escape }}</a></li>{% endfor %}</ul>{% endif %}
 </article>

@@ -3,6 +3,7 @@ layout: post
 title: The last 5 seconds of summer before 5 years of Ph.D.
 date: 2026-08-16 12:00:00
 tags: life
+audio: /assets/audio/last-5-seconds-of-summer.m4a
 description: A reference to a hit song
 categories:
 ---
