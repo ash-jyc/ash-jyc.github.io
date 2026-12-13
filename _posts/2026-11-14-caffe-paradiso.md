@@ -3,6 +3,7 @@ layout: post
 title: Coffee in my version of Paradise
 date: 2026-11-14 20:47:00
 tags: life
+audio: /assets/audio/caffe-paradiso.m4a
 description: Purposefully left my laptop in lab and drank coffee for four hours. 
 categories: 
 ---
