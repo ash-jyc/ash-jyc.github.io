@@ -150,6 +150,16 @@ main .post-entries li { padding: 0; overflow: visible; background: transparent; 
 .board.is-enhanced .tile:not(.is-open) .tile-body p:first-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
 .tile-more { padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: .9rem; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
 .tile-link { display: inline-block; margin-top: .25rem; color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--ink); text-underline-offset: .2em; }
+.folder { max-width: 15rem; margin: 0 auto; padding: .9rem; border-radius: 1.6rem; background: rgb(255 255 255 / .35); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .4); backdrop-filter: blur(6px); }
+.apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem .5rem; margin: 0; padding: 0; list-style: none; }
+.app { display: flex; flex-direction: column; align-items: center; gap: .3rem; min-width: 0; }
+.app-icon { --art-a: var(--art-default-a); --art-b: var(--art-default-b); display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 1; overflow: hidden; border-radius: 22%; background: linear-gradient(135deg, var(--art-a), var(--art-b)); box-shadow: 0 1px 1px rgb(0 0 0 / .15), 0 4px 8px -4px rgb(0 0 0 / .5); font-size: .95rem; font-weight: 700; letter-spacing: -.02em; transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+.app-icon img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.app:hover .app-icon { transform: scale(1.08) rotate(-3deg); }
+.app-icon[data-tone='life'] { --art-a: var(--art-life-a); --art-b: var(--art-life-b); }
+.app-icon[data-tone='research'] { --art-a: var(--art-research-a); --art-b: var(--art-research-b); }
+.app-icon[data-tone='writing'] { --art-a: var(--art-writing-a); --art-b: var(--art-writing-b); }
+.app-name { max-width: 100%; overflow: hidden; font-size: .65rem; line-height: 1.15; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
 .paper .paper-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .8rem; }
 .paper { --venue-a: var(--venue-other-a); --venue-b: var(--venue-other-b); }
 .paper[data-venue='preprint'] { --venue-a: var(--venue-preprint-a); --venue-b: var(--venue-preprint-b); }
