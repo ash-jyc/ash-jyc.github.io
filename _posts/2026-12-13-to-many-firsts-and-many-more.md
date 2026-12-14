@@ -35,7 +35,7 @@ To reduce my everyday fatigue, I turn to one of my favorite substances: coffee. 
 
 There is one other concept I’ve been trying to introduce into my life as well: CrossFit. 
 
-Where do I even begin? First of all, on the record, I will only attest to the following statements that I have made: (1) I like [WAIBU Research](https://www.waibu.ai) as much as CrossFit, and (2) I abhor all entities that represent the organization of CrossFit and introduced me to this horrid concept. 
+Where do I even begin? First of all, on the record, I will only attest to the following statements that I have made: (1) I like [WAIBU Research](https://waibu.ai) as much as CrossFit, and (2) I abhor all entities that represent the organization of CrossFit and introduced me to this horrid concept. 
 
 However, off the record, my desire to workout more started from where many of my newfound philosophies start, “[What Really Matters?](https://wagner.nyu.edu/education/courses/what-really-matters-leadership-no-regrets)” NYU’s state of the art personal philosophy class. In one of the latter lectures, we watched the [TED Talk from Wendy Suzuki](https://www.ted.com/talks/wendy_suzuki_the_brain_changing_benefits_of_exercise), the Dean of CAS, about how exercise has infinite positive benefits for the brain. This video created an impulse, that to do better research, I have to exercise. 
 
