@@ -16,7 +16,7 @@ import re
 import sys
 from html.parser import HTMLParser
 
-LEAD = 0.12  # start playback slightly before the first word
+LEAD = 0.04  # start playback a hair before the first word
 
 
 class Blocks(HTMLParser):
@@ -62,7 +62,42 @@ class Blocks(HTMLParser):
 
 
 def words(text):
-    return re.findall(r"[a-z0-9']+", text.lower().replace("’", "'"))
+    found = re.findall(r"[a-z0-9']+", text.lower().replace("’", "'"))
+    return [re.sub(r"(.)\1{2,}", r"\1", w) for w in found]  # "owwwww" -> "ow"
+
+
+def pauses(audio):
+    """(start, end) seconds of each pause of 0.25 s or more, from a 10 ms loudness scan.
+
+    Whisper often stamps the first word after a pause at or before the end of the
+    previous word, so a sentence can be pinned up to a second before anyone speaks.
+    main() snaps such sentences forward to the end of the pause, where the voice starts.
+    "Quiet" is relative to the loudest sound within 1.5 s, so it works whatever the
+    room noise is.
+    """
+    import subprocess
+
+    import numpy as np
+    from numpy.lib.stride_tricks import sliding_window_view
+
+    raw = subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", audio, "-ac", "1", "-ar", "8000", "-f", "s16le", "-"],
+        capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, dtype="<i2").astype(np.float64)
+    n = len(x) // 80
+    rms = np.sqrt((x[: n * 80].reshape(n, 80) ** 2).mean(axis=1))
+    pad = np.pad(rms, 150, mode="edge")
+    local_max = sliding_window_view(pad, 301).max(axis=1)
+    quiet = rms < 0.12 * local_max
+    runs, start = [], None
+    for i, q in enumerate(list(quiet) + [False]):
+        if q and start is None:
+            start = i
+        elif not q and start is not None:
+            if i - start >= 25:
+                runs.append((start / 100, i / 100))
+            start = None
+    return runs
 
 
 def sentences(text):
@@ -112,6 +147,16 @@ def main(page, audio, out):
         if t is None:
             prev = next((times[j] for j in range(i - 1, -1, -1) if times[j] is not None), 0.0)
             times[i] = prev
+    for i in range(1, len(times)):
+        times[i] = max(times[i], times[i - 1])
+
+    # A sentence stamped in or just before a pause starts where the pause ends (within 3 s).
+    gaps = pauses(audio)
+    for i, t in enumerate(times):
+        for s, e in gaps:
+            if s - 0.25 <= t <= e and e - t <= 3.0:
+                times[i] = e
+                break
     for i in range(1, len(times)):
         times[i] = max(times[i], times[i - 1])
 
