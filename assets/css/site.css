@@ -394,9 +394,9 @@ a:hover {
   margin-right: auto;
   display: grid;
   place-items: center;
-  width: 2rem;
-  height: 2rem;
-  margin-left: -0.35rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-left: -0.475rem;
   border-radius: 50%;
   color: var(--ink);
   text-decoration: none;
@@ -446,7 +446,7 @@ a:hover {
 
 #theme-toggle svg {
   grid-area: 1/1;
-  width: 1.25rem;
+  width: 1.3rem;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.75;
@@ -1791,10 +1791,6 @@ footer li + li {
   width: 1.25rem;
   height: 1.25rem;
   fill: currentColor;
-}
-
-.player-play .i-play {
-  margin-left: 0.12rem;
 }
 
 .player-play .i-pause, .listen.is-playing .player-play .i-play {
